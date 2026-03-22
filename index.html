@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonen's — Produits Intimes & Bien-être</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== STORE VIEW ===== -->
+<div id="store-view" class="view active">
+  <header id="main-header" class="top">
+    <a class="logo" onclick="scrollToTop()">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f43f7a"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+          <linearGradient id="petalGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f43f7a" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#fb7aae" stop-opacity="0.7"/>
+          </linearGradient>
+        </defs>
+        <rect width="38" height="38" rx="10" fill="url(#logoGrad)"/>
+        <!-- Rose stylisée -->
+        <ellipse cx="19" cy="17" rx="5" ry="6.5" fill="white" opacity="0.95"/>
+        <ellipse cx="14" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(-30 14 15)"/>
+        <ellipse cx="24" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(30 24 15)"/>
+        <ellipse cx="12" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(-55 12 19)"/>
+        <ellipse cx="26" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(55 26 19)"/>
+        <ellipse cx="19" cy="17" rx="2.5" ry="3" fill="#f43f7a" opacity="0.6"/>
+        <!-- Tige -->
+        <path d="M19 23 Q17 27 16 31" stroke="white" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+        <!-- Feuille -->
+        <path d="M18 27 Q14 25 13 28 Q16 29 18 27Z" fill="white" opacity="0.6"/>
+      </svg>
+      <span class="logo-name">Wonen's</span>
+    </a>
+    <nav>
+      <a data-section="collections" onclick="scrollToSection('#collections')">Collections</a>
+      <a data-section="products" onclick="scrollToSection('#products')">Produits</a>
+      <a data-section="testimonials" onclick="scrollToSection('#testimonials')">Avis</a>
+      <a data-section="apropos" onclick="scrollToSection('#apropos')">À propos</a>
+      <a data-section="contact" onclick="scrollToSection('#contact')">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="admin-access-btn" onclick="showView('admin-login')" title="Admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <button class="search-toggle-btn" onclick="toggleSearch()" title="Rechercher" aria-label="Ouvrir la recherche">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="cart-btn" onclick="openCart()" aria-label="Panier">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="burger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav-close" onclick="toggleMobileNav()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <a onclick="scrollToSection('#collections');toggleMobileNav()">Collections</a>
+    <a onclick="scrollToSection('#products');toggleMobileNav()">Produits</a>
+    <a onclick="scrollToSection('#testimonials');toggleMobileNav()">Avis</a>
+    <a onclick="scrollToSection('#apropos');toggleMobileNav()">À propos</a>
+    <a onclick="scrollToSection('#contact');toggleMobileNav()">Contact</a>
+    <a onclick="openCart();toggleMobileNav()">Panier</a>
+    <a onclick="showView('admin-login');toggleMobileNav()" style="opacity:.55;font-size:.75rem;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Administration</a>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay" onclick="closeSearchOnBg(event)">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <svg class="search-icon-inner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Rechercher un produit, une collection…" autocomplete="off" oninput="handleSearch(this.value)" onkeydown="handleSearchKey(event)"/>
+        <button class="search-clear-btn" id="search-clear" onclick="clearSearch()" title="Effacer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-hints" id="search-hints">
+        <p>Essayez : <span onclick="runHint('aphrodisiaque')">aphrodisiaque</span> · <span onclick="runHint('détox')">détox</span> · <span onclick="runHint('hygiène')">hygiène</span> · <span onclick="runHint('bonbon')">bonbon</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-photo-bg">
+      <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop&crop=top"
+        alt="Femme élégante" id="hero-bg-img"
+        onerror="this.parentElement.style.background='linear-gradient(135deg,#0a0a0f,#1c1c2e)'">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-grain"></div>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-blue"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <h1>Réveillez vos désirs,<em>libérez votre féminité</em></h1>
+      <p class="hero-sub">Des produits intimes soigneusement sélectionnés pour nourrir votre vitalité, intensifier vos moments et vous offrir une expérience unique et naturelle.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="scrollToSection('#products')">Découvrir nos produits</button>
+        <button class="btn-ghost" onclick="scrollToSection('#collections')">Nos collections</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-inner">
+    <span>Livraison Express</span><span class="accent">✦</span>
+    <span>Paiement Sécurisé</span><span class="accent">✦</span>
+    <span>Produits Naturels</span><span class="accent">✦</span>
+    <span>Commande via WhatsApp</span><span class="accent">✦</span>
+    <span>Assistance 24/7</span><span class="accent">✦</span>
+    <span>Livraison Gratuite dès 190€</span><span class="accent">✦</span>
+    <span>Livraison Express</span><span class="accent">✦</span>
+    <span>Paiement Sécurisé</span><span class="accent">✦</span>
+    <span>Produits Naturels</span><span class="accent">✦</span>
+    <span>Commande via WhatsApp</span><span class="accent">✦</span>
+    <span>Assistance 24/7</span><span class="accent">✦</span>
+    <span>Livraison Gratuite dès 190€</span><span class="accent">✦</span>
+    <span>Livraison Express</span><span class="accent">✦</span>
+    <span>Paiement Sécurisé</span><span class="accent">✦</span>
+    <span>Produits Naturels</span><span class="accent">✦</span>
+    <span>Commande via WhatsApp</span><span class="accent">✦</span>
+    <span>Assistance 24/7</span><span class="accent">✦</span>
+    <span>Livraison Gratuite dès 190€</span><span class="accent">✦</span>
+  </div></div>
+
+  <section id="collections" class="section-off">
+    <div class="section-header centered">
+      <div class="section-tag">Nos univers</div>
+      <h2>Explorez nos <em>collections</em></h2>
+      <p>Des gammes pensées pour chaque aspect de votre bien-être intime et de votre sensualité.</p>
+    </div>
+    <div class="collections-masonry" id="collections-grid"></div>
+  </section>
+
+  <section id="products" class="section-light">
+    <div class="section-header centered">
+      <div class="section-tag">Catalogue</div>
+      <h2>Nos <em>produits</em></h2>
+      <p>Chaque produit est soigneusement formulé pour vous offrir le meilleur de la nature.</p>
+    </div>
+    <div class="products-filter" id="products-filter"></div>
+    <div class="products-grid" id="products-grid"></div>
+  </section>
+
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon pink-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pink)"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg></div>
+        <h4>Livraison Express</h4>
+        <p>Expéditions rapides et discrètes. Livraison gratuite dès 190€ d'achats.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue-mid)"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h4>Paiement Sécurisé</h4>
+        <p>Visa, Mastercard, Apple Pay. Cryptage SSL de pointe pour vos données.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon pink-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--pink)"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>WhatsApp Direct</h4>
+        <p>Commandez et échangez directement avec notre équipe via WhatsApp.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue-mid)"><path d="M2 22c1.25-1.25 2.75-2 5-2 4.36 0 7 1.5 10 1.5 1.5 0 2.5-.5 3-1.5"/><path d="M2 17c1.25-1.25 2.75-2 5-2 4.36 0 7 1.5 10 1.5 1.5 0 2.5-.5 3-1.5"/><path d="M6 11c0-4 2-8 6-9 4 1 6 5 6 9-2 1-4 2-6 2s-4-1-6-2z"/></svg></div>
+        <h4>100% Naturel</h4>
+        <p>Formules sûres, efficaces et naturelles. Zéro produit chimique agressif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header centered">
+      <div class="section-tag">Avis clients</div>
+      <h2>Ce que disent nos <em>clientes</em></h2>
+      <p>Des milliers de femmes nous font confiance pour leur bien-être intime.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid"></div>
+  </section>
+
+  <section class="apropos-section" id="apropos">
+    <div class="apropos-inner">
+      <div class="apropos-visual">
+        <div class="av-card dark">
+          <div class="av-num">2021</div>
+          <div class="av-label">Année de création</div>
+          <p class="av-text">Née d'une passion pour le bien-être féminin et la beauté naturelle, Wonen's a été fondée avec une vision simple : offrir aux femmes des produits intimes de qualité.</p>
+        </div>
+        <div class="av-card white">
+          <div class="av-num">+2000</div>
+          <div class="av-label">Clientes satisfaites</div>
+        </div>
+        <div class="av-card pink">
+          <div class="av-num" style="-webkit-text-fill-color:white">100%</div>
+          <div class="av-label">Formules naturelles</div>
+        </div>
+        <div class="av-card blue">
+          <div class="av-num">48h</div>
+          <div class="av-label">Délai de livraison</div>
+        </div>
+      </div>
+      <div class="apropos-content">
+        <div class="section-header">
+          <div class="section-tag">Notre histoire</div>
+          <h2>Bien plus qu'une boutique, <em>un univers</em></h2>
+          <p style="margin-left:0">Wonen's est né d'une conviction profonde : chaque femme mérite de se sentir belle, désirée et épanouie.</p>
+        </div>
+        <p class="apropos-text">Nous sélectionnons avec soin chaque produit pour qu'il réponde aux exigences les plus strictes en matière de naturalité, d'efficacité et de sécurité. Parce que votre corps mérite ce qu'il y a de mieux.</p>
+        <p class="apropos-text">Notre équipe est disponible 7j/7 via WhatsApp pour vous conseiller et vous accompagner vers les produits qui vous correspondent parfaitement.</p>
+        <div class="value-list">
+          <div class="value-item">
+            <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11c0-4 2-8 6-9 4 1 6 5 6 9-2 1-4 2-6 2s-4-1-6-2z"/></svg></div>
+            <div class="value-text"><h4>Naturel & Sûr</h4><p>Uniquement des ingrédients naturels, testés et approuvés pour un usage intime.</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div class="value-text"><h4>Discrétion garantie</h4><p>Emballages neutres, livraison confidentielle. Votre intimité est notre priorité.</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="value-text"><h4>Accompagnement personnalisé</h4><p>Notre équipe vous conseille pour vous guider vers les produits adaptés.</p></div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="scrollToSection('#products')">Découvrir nos produits →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-header">
+          <div class="section-tag">Nous contacter</div>
+          <h2 style="color:var(--ink)">Une question ?<br><em>Écrivez-nous</em></h2>
+          <p style="margin-left:0">Notre équipe répond généralement sous 24h.</p>
+        </div>
+        <div class="contact-methods">
+          <a class="contact-method" href="#" onclick="openWhatsApp('Bonjour Women\'s Secret House ! Je souhaite vous contacter.');return false;">
+            <div class="contact-method-icon cm-wa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </div>
+            <div class="contact-method-text"><strong>WhatsApp</strong><span>Réponse en quelques minutes</span></div>
+            <span class="contact-method-arrow">→</span>
+          </a>
+          <a class="contact-method" href="https://instagram.com" target="_blank">
+            <div class="contact-method-icon cm-ig">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div class="contact-method-text"><strong>Instagram</strong><span>Suivez-nous & envoyez un DM</span></div>
+            <span class="contact-method-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Envoyez-nous un message</h3>
+        <div id="contact-form-body">
+          <div class="cf-row">
+            <div class="cf-group"><label>Prénom *</label><input type="text" id="cf-prenom" placeholder="Marie"></div>
+            <div class="cf-group"><label>Nom *</label><input type="text" id="cf-nom" placeholder="Dupont"></div>
+          </div>
+          <div class="cf-group"><label>E-mail *</label><input type="email" id="cf-email" placeholder="marie@exemple.com"></div>
+          <div class="cf-group"><label>Téléphone / WhatsApp</label><input type="tel" id="cf-tel" placeholder="+33 6 00 00 00 00"></div>
+          <div class="cf-group"><label>Sujet *</label>
+            <select id="cf-sujet">
+              <option value="">Choisir un sujet...</option>
+              <option value="Commande">Suivi de commande</option>
+              <option value="Conseil produit">Conseil produit</option>
+              <option value="Retour / Remboursement">Retour / Remboursement</option>
+              <option value="Partenariat">Partenariat</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="cf-group"><label>Message *</label><textarea id="cf-message" placeholder="Décrivez votre demande en détail..."></textarea></div>
+          <label class="cf-check">
+            <input type="checkbox" id="cf-consent">
+            <span>J'accepte que mes données soient utilisées pour traiter ma demande. Aucune donnée ne sera partagée avec des tiers.</span>
+          </label>
+          <button class="btn-submit" onclick="submitContactForm()">
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            Envoyer le message
+          </button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="success-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--blue-mid)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <h4>Message envoyé !</h4>
+          <p>Notre équipe vous répondra dans les 24 heures.<br>Contactez-nous aussi directement sur WhatsApp.</p>
+          <button class="btn-primary" style="margin-top:24px" onclick="openWhatsApp('Bonjour, je viens de vous envoyer un message via le formulaire.')">Contacter via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" onclick="scrollToTop()">
+          <svg width="32" height="32" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f43f7a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="38" height="38" rx="10" fill="url(#logoGrad2)"/><ellipse cx="19" cy="17" rx="5" ry="6.5" fill="white" opacity="0.95"/><ellipse cx="14" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(-30 14 15)"/><ellipse cx="24" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(30 24 15)"/><ellipse cx="12" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(-55 12 19)"/><ellipse cx="26" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(55 26 19)"/><ellipse cx="19" cy="17" rx="2.5" ry="3" fill="#f43f7a" opacity="0.6"/><path d="M19 23 Q17 27 16 31" stroke="white" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/><path d="M18 27 Q14 25 13 28 Q16 29 18 27Z" fill="white" opacity="0.6"/></svg>
+          <span class="logo-name">Wonen's</span>
+        </a>
+        <p>Des produits intimes naturels pour éveiller votre sensualité, nourrir votre féminité et prendre soin de vous au quotidien.</p>
+        <div class="footer-social">
+          <a class="social-btn instagram" href="https://instagram.com" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="social-btn tiktok" href="https://tiktok.com" target="_blank" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34l-.01-8.06a8.19 8.19 0 0 0 4.78 1.52V5.32a4.85 4.85 0 0 1-1-.63z"/></svg>
+          </a>
+          <a class="social-btn snapchat" href="https://snapchat.com" target="_blank" title="Snapchat">
+            <svg viewBox="0 0 24 24"><path d="M12.166.006C10.018-.028 5.792.72 3.882 5.135c-.594 1.38-.453 3.743-.36 5.047-.408.196-.837.297-1.272.297-.456 0-.87-.15-1.17-.39-.094-.076-.202-.114-.316-.114-.308 0-.742.27-.764.796-.014.332.21.664.705.956.044.025.734.395.734 1.296 0 .35-.136.734-.283 1.117a5.745 5.745 0 0 1-.1.252c-.44 1.023-1.032 1.44-1.482 1.44-.168 0-.315-.045-.404-.082a.784.784 0 0 0-.305-.064.78.78 0 0 0-.76.754c0 .41.297.77.87.998.076.03 1.81.714 4.74.714.094 0 .186-.002.278-.006C5.58 19.42 6.854 21 9.9 21h4.2c3.046 0 4.32-1.58 5.38-2.842.092.004.184.006.278.006 2.93 0 4.664-.684 4.74-.714.573-.228.87-.588.87-.998a.78.78 0 0 0-.76-.754.784.784 0 0 0-.305.064c-.089.037-.236.082-.404.082-.45 0-1.042-.417-1.482-1.44a5.745 5.745 0 0 1-.1-.252c-.147-.383-.283-.767-.283-1.117 0-.9.69-1.27.734-1.296.495-.292.72-.624.705-.956-.022-.526-.456-.796-.764-.796-.114 0-.222.038-.316.114-.3.24-.714.39-1.17.39-.435 0-.864-.1-1.272-.297.093-1.304.234-3.667-.36-5.047C18.208.72 13.982-.028 12.166.006z"/></svg>
+          </a>
+          <a class="social-btn whatsapp" href="#" onclick="openWhatsApp('Bonjour !');return false;" title="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Collections</h5><ul>
+        <li><a onclick="scrollToSection('#collections')" style="cursor:pointer">Aphrodisiaques Femmes</a></li>
+        <li><a onclick="scrollToSection('#collections')" style="cursor:pointer">Aphrodisiaques Hommes</a></li>
+        <li><a onclick="scrollToSection('#collections')" style="cursor:pointer">Bonbons Excitants</a></li>
+        <li><a onclick="scrollToSection('#collections')" style="cursor:pointer">Thés & Tisanes</a></li>
+        <li><a onclick="scrollToSection('#collections')" style="cursor:pointer">Hygiène Intime</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Informations</h5><ul>
+        <li><a onclick="scrollToSection('#apropos')" style="cursor:pointer">À propos</a></li>
+        <li><a onclick="scrollToSection('#products')" style="cursor:pointer">Catalogue</a></li>
+        <li><a onclick="scrollToSection('#contact')" style="cursor:pointer">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Wonen's. Tous droits réservés.</span>
+      <div class="footer-bottom-links">
+        <a>Mentions légales</a>
+        <a>Confidentialité</a>
+        <a>CGV</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div id="admin-login" class="view">
+  <div class="login-card">
+    <div class="login-logo">
+      <div style="display:flex;justify-content:center;margin-bottom:14px">
+        <svg width="52" height="52" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgLogin" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f43f7a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="38" height="38" rx="10" fill="url(#lgLogin)"/><ellipse cx="19" cy="17" rx="5" ry="6.5" fill="white" opacity="0.95"/><ellipse cx="14" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(-30 14 15)"/><ellipse cx="24" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(30 24 15)"/><ellipse cx="12" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(-55 12 19)"/><ellipse cx="26" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(55 26 19)"/><ellipse cx="19" cy="17" rx="2.5" ry="3" fill="#f43f7a" opacity="0.6"/><path d="M19 23 Q17 27 16 31" stroke="white" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/><path d="M18 27 Q14 25 13 28 Q16 29 18 27Z" fill="white" opacity="0.6"/></svg>
+      </div>
+      <h2>Wonen's</h2>
+      <p>Espace Administrateur</p>
+    </div>
+    <div class="form-group"><label>Identifiant</label><input type="text" id="login-user" placeholder="admin" autocomplete="username"></div>
+    <div class="form-group"><label>Mot de passe</label><input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()">Se connecter</button>
+    <div class="login-error" id="login-error"></div>
+    <div style="text-align:center;margin-top:24px"><a style="color:rgba(255,255,255,.25);font-size:.78rem;cursor:pointer" onclick="showView('store-view')">← Retour à la boutique</a></div>
+  </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div id="admin-dashboard" class="view">
+  <!-- Topbar -->
+  <div class="admin-topbar">
+    <div class="admin-topbar-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <svg width="30" height="30" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><defs><linearGradient id="lgAdm" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f43f7a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="38" height="38" rx="10" fill="url(#lgAdm)"/><ellipse cx="19" cy="17" rx="5" ry="6.5" fill="white" opacity="0.95"/><ellipse cx="14" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(-30 14 15)"/><ellipse cx="24" cy="15" rx="4" ry="5.5" fill="white" opacity="0.75" transform="rotate(30 24 15)"/><ellipse cx="12" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(-55 12 19)"/><ellipse cx="26" cy="19" rx="3.5" ry="5" fill="white" opacity="0.5" transform="rotate(55 26 19)"/><ellipse cx="19" cy="17" rx="2.5" ry="3" fill="#f43f7a" opacity="0.6"/><path d="M19 23 Q17 27 16 31" stroke="white" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/><path d="M18 27 Q14 25 13 28 Q16 29 18 27Z" fill="white" opacity="0.6"/></svg>
+      <span class="admin-topbar-brand">Wonen's Admin</span>
+    </div>
+    <div class="admin-topbar-right">
+      <div class="admin-user-badge">Admin</div>
+      <button class="admin-store-btn" onclick="showView('store-view')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Boutique</span>
+      </button>
+      <button class="admin-logout" onclick="doLogout()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="admin-body">
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <!-- Collapse toggle -->
+      <div class="sidebar-collapse-btn">
+        <button onclick="toggleSidebarCollapse()" title="Réduire / Agrandir">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Général</div>
+        <a class="sidebar-nav-item active" onclick="sidebarNav(this,'dash-general')" data-label="Tableau de bord">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="nav-label">Tableau de bord</span>
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Catalogue</div>
+        <a class="sidebar-nav-item" onclick="sidebarNav(this,'dash-products')" data-label="Produits">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="nav-label">Produits</span>
+        </a>
+        <a class="sidebar-nav-item" onclick="sidebarNav(this,'dash-collections')" data-label="Collections">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span class="nav-label">Collections</span>
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Contenu</div>
+        <a class="sidebar-nav-item" onclick="sidebarNav(this,'dash-media')" data-label="Galerie images">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span class="nav-label">Galerie images</span>
+        </a>
+        <a class="sidebar-nav-item" onclick="sidebarNav(this,'dash-testimonials')" data-label="Témoignages">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Témoignages</span>
+        </a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Configuration</div>
+        <a class="sidebar-nav-item" onclick="sidebarNav(this,'dash-settings')" data-label="Paramètres">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label">Paramètres</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+      <div class="admin-content">
+
+        <!-- Dashboard -->
+        <div class="admin-section-group" id="dash-general">
+          <div class="admin-group-title">
+            <span class="admin-group-badge">Général</span>
+            <h2>Tableau de bord</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+              <div class="stat-value" id="stat-products">0</div>
+              <div class="stat-label">Produits actifs</div>
+              <span class="stat-change up">En ligne</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+              <div class="stat-value" id="stat-collections">0</div>
+              <div class="stat-label">Collections</div>
+              <span class="stat-change neutral">Stables</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+              <div class="stat-value" id="stat-media">0</div>
+              <div class="stat-label">Images galerie</div>
+              <span class="stat-change up">Actif</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="stat-value" id="stat-testimonials">0</div>
+              <div class="stat-label">Témoignages</div>
+              <span class="stat-change up">Publiés</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <div class="admin-section-group" id="dash-products">
+          <div class="admin-group-title">
+            <span class="admin-group-badge">Catalogue</span>
+            <h2>Produits</h2>
+            <span class="dsb-count" id="dash-prod-count"></span>
+          </div>
+          <div class="admin-filters">
+            <input class="admin-search" id="product-search" placeholder="Rechercher…" oninput="renderAdminProducts()">
+            <select class="admin-select" id="product-filter-cat" onchange="renderAdminProducts()"><option value="">Toutes catégories</option></select>
+            <button class="btn-sm primary" onclick="openProductModal()">+ Ajouter</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3>Tous les produits</h3>
+              <span id="products-count" style="font-size:.75rem;color:var(--gray2)"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-products-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collections -->
+        <div class="admin-section-group" id="dash-collections">
+          <div class="admin-group-title">
+            <span class="admin-group-badge">Catalogue</span>
+            <h2>Collections</h2>
+            <span class="dsb-count" id="dash-coll-count"></span>
+          </div>
+          <div style="margin-bottom:14px;display:flex;justify-content:flex-end">
+            <button class="btn-sm primary" onclick="openCollectionModal()">+ Ajouter</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><h3>Toutes les collections</h3></div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-collections-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media -->
+        <div class="admin-section-group" id="dash-media">
+          <div class="admin-group-title">
+            <span class="admin-group-badge">Contenu</span>
+            <h2>Galerie d'images</h2>
+            <span class="dsb-count" id="dash-media-count"></span>
+          </div>
+          <div class="admin-card" style="margin-bottom:14px">
+            <div class="admin-card-header">
+              <h3>Importer des images</h3>
+              <span style="font-size:.72rem;color:var(--gray2)">JPG, PNG, WEBP — max 5 Mo</span>
+            </div>
+            <div style="padding:16px">
+              <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <input type="file" id="file-input" accept="image/*" multiple onchange="handleFileSelect(event)">
+                <div class="upload-zone-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+                <p><strong>Cliquez pour importer</strong> ou glissez-déposez<br><span style="font-size:.72rem;opacity:.6">Sélection multiple possible</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3>Galerie — <span id="media-count">0</span> images</h3>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <button class="btn-sm danger" id="btn-delete-selected" onclick="deleteSelectedMedia()" style="display:none">Supprimer</button>
+                <button class="btn-sm outline" onclick="clearMediaSelection()">Désélectionner</button>
+              </div>
+            </div>
+            <div style="padding:14px 16px">
+              <div class="media-gallery-grid" id="media-gallery"></div>
+              <p id="media-empty" style="text-align:center;padding:36px;color:var(--gray2);font-size:.84rem;display:none">Aucune image. Importez vos premières images ci-dessus.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="admin-section-group" id="dash-testimonials">
+          <div class="admin-group-title">
+            <span class="admin-group-badge">Contenu</span>
+            <h2>Témoignages</h2>
+            <span class="dsb-count" id="dash-testi-count"></span>
+          </div>
+          <div style="margin-bottom:14px;display:flex;justify-content:flex-end">
+            <button class="btn-sm primary" onclick="openTestimonialModal()">+ Ajouter</button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><h3>Tous les témoignages</h3></div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-testimonials-table"></table>
+            </div>
+          </div>
+          <div style="margin-top:16px" id="dash-testimonials-preview"></div>
+        </div>
+
+        <!-- Settings -->
+        <div class="admin-section-group" id="dash-settings">
+          <div class="admin-group-title">
+            <span class="admin-group-badge">Configuration</span>
+            <h2>Paramètres</h2>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><h3>Paramètres de la boutique</h3></div>
+            <div style="padding:24px">
+              <div class="settings-grid">
+                <div class="form-group"><label style="color:var(--gray2)">Numéro WhatsApp</label><input type="text" id="settings-wa" placeholder="+33 6 00 00 00 00"></div>
+                <div class="form-group"><label style="color:var(--gray2)">Seuil livraison gratuite (€)</label><input type="number" id="settings-free-ship" value="190"></div>
+                <div class="form-group"><label style="color:var(--gray2)">Identifiant admin</label><input type="text" id="settings-user" value="admin"></div>
+                <div class="form-group"><label style="color:var(--gray2)">Nouveau mot de passe</label><input type="password" id="settings-pass" placeholder="Laisser vide pour ne pas changer"></div>
+              </div>
+              <button class="btn-sm primary" style="padding:11px 24px;margin-top:6px" onclick="saveSettings()">Sauvegarder</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h3>Panier</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cart-total">0,00 €</span></div>
+    <div class="free-shipping" id="free-ship-msg"></div>
+    <button class="btn-whatsapp-order" onclick="checkoutWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+      Commander via WhatsApp</button>
+    <p class="cart-note">Notre équipe vous répondra sous quelques minutes pour finaliser votre commande.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="product-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><h3 id="product-modal-title">Ajouter un produit</h3><button class="close-btn" onclick="closeModal('product-modal-overlay')">✕</button></div>
+    <div class="form-group"><label>Nom du produit *</label><input type="text" id="pm-name" placeholder="Ex: Bonbon Fontaine"></div>
+    <div class="form-group"><label>Catégorie *</label><select id="pm-cat"></select></div>
+    <div class="form-group"><label>Prix (€) *</label><input type="number" id="pm-price" placeholder="0.00" step="0.01"></div>
+    <div class="form-group"><label>Description</label><textarea id="pm-desc" placeholder="Description courte..."></textarea></div>
+    <div class="form-group">
+      <label>Image du produit</label>
+      <button class="pm-img-btn" type="button" onclick="openMediaPicker('product')">🖼 Choisir depuis la galerie</button>
+      <div class="img-preview-wrap" id="pm-img-preview"><img id="pm-img-preview-img" src="" alt=""><button class="img-preview-clear" onclick="clearProductImage()">✕</button></div>
+      <input type="hidden" id="pm-img">
+    </div>
+    <div class="form-group"><label>Emoji / Icône (si pas d'image)</label><input type="text" id="pm-icon" placeholder="🌸" maxlength="4"></div>
+    <div class="form-group"><label>Badge</label><select id="pm-badge"><option value="">Aucun</option><option value="Nouveau">Nouveau</option><option value="Bestseller">Bestseller</option><option value="Promo">Promo</option><option value="Épuisé">Épuisé</option></select></div>
+    <div class="modal-footer"><button class="btn-sm outline" onclick="closeModal('product-modal-overlay')">Annuler</button><button class="btn-sm primary" onclick="saveProduct()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="collection-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><h3 id="collection-modal-title">Ajouter une collection</h3><button class="close-btn" onclick="closeModal('collection-modal-overlay')">✕</button></div>
+    <div class="form-group"><label>Nom *</label><input type="text" id="cm-name" placeholder="Ex: Aphrodisiaques Femmes"></div>
+    <div class="form-group"><label>Sous-titre</label><input type="text" id="cm-sub" placeholder="Ex: 12 produits"></div>
+    <div class="form-group"><label>Emoji / Icône</label><input type="text" id="cm-icon" placeholder="🌸" maxlength="4"></div>
+    <div class="form-group">
+      <label>Image de collection</label>
+      <button class="pm-img-btn" type="button" onclick="openMediaPicker('collection')">🖼 Choisir depuis la galerie</button>
+      <div class="img-preview-wrap" id="cm-img-preview"><img id="cm-img-preview-img" src="" alt=""><button class="img-preview-clear" onclick="clearCollectionImage()">✕</button></div>
+      <input type="hidden" id="cm-img">
+    </div>
+    <div class="form-group"><label>Couleur de fond CSS (si pas d'image)</label><input type="text" id="cm-color" placeholder="linear-gradient(160deg,#0a0a0f,#1a1a3e)"></div>
+    <div class="modal-footer"><button class="btn-sm outline" onclick="closeModal('collection-modal-overlay')">Annuler</button><button class="btn-sm primary" onclick="saveCollection()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="testimonial-modal-overlay">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header"><h3 id="testimonial-modal-title">Ajouter un témoignage</h3><button class="close-btn" onclick="closeModal('testimonial-modal-overlay')">✕</button></div>
+    <div class="tm-tabs">
+      <button class="tm-tab active" id="tm-tab-text" onclick="switchTmTab('text')">Texte</button>
+      <button class="tm-tab" id="tm-tab-capture" onclick="switchTmTab('capture')">Capture WhatsApp</button>
+    </div>
+    <div id="tm-panel-text">
+      <div class="form-group"><label>Nom de la cliente *</label><input type="text" id="tm-name" placeholder="Ex: Sarah M."></div>
+      <div class="form-group"><label>Témoignage *</label><textarea id="tm-text" placeholder="Témoignage de la cliente..."></textarea></div>
+      <div class="form-group"><label>Note</label><select id="tm-stars"><option value="5">5/5 — Excellent</option><option value="4">4/5 — Très bien</option><option value="3">3/5 — Bien</option></select></div>
+      <div class="form-group"><label>Date</label><input type="text" id="tm-date" placeholder="Ex: Mars 2025"></div>
+    </div>
+    <div id="tm-panel-capture" style="display:none">
+      <div class="form-group"><label>Nom de la cliente *</label><input type="text" id="tm-name-cap" placeholder="Ex: Aminata K."></div>
+      <div class="form-group"><label>Date</label><input type="text" id="tm-date-cap" placeholder="Ex: Février 2025"></div>
+      <div class="form-group">
+        <label>Capture(s) de la conversation WhatsApp</label>
+        <div class="tm-uploads-zone" id="tm-uploads-zone" onclick="document.getElementById('tm-file-input').click()" ondragover="event.preventDefault()" ondrop="handleTmDrop(event)">
+          <input type="file" id="tm-file-input" accept="image/*" multiple onchange="handleTmFiles(event)" style="display:none">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Cliquez pour ajouter des images</strong><br><span>Glissez-déposez vos captures ici</span></p>
+        </div>
+        <div class="tm-previews" id="tm-previews"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm outline" onclick="closeModal('testimonial-modal-overlay')">Annuler</button>
+      <button class="btn-sm primary" onclick="saveTestimonial()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay media-picker-modal" id="media-picker-overlay">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-header"><h3>Choisir une image</h3><button class="close-btn" onclick="closeModal('media-picker-overlay')">✕</button></div>
+    <div id="media-picker-empty" style="text-align:center;padding:40px;color:var(--gray2);font-size:.88rem;display:none">
+      Aucune image dans la galerie.<br>
+      <button class="btn-sm primary" style="margin-top:12px" onclick="closeModal('media-picker-overlay')">→ Aller à la galerie</button>
+    </div>
+    <div class="media-gallery-grid" id="media-picker-grid"></div>
+    <div class="media-picker-footer">
+      <span class="selected-count" id="picker-selected-label">Aucune image sélectionnée</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm outline" onclick="closeModal('media-picker-overlay')">Annuler</button>
+        <button class="btn-sm gold" onclick="confirmMediaPick()">Confirmer la sélection</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTION PANEL -->
+<div class="coll-panel-overlay" id="coll-panel-overlay" onclick="collPanelClickOutside(event)">
+  <div class="coll-panel" id="coll-panel">
+    <div class="cp-hero" id="cp-hero">
+      <img class="cp-hero-img" id="cp-hero-img" src="" alt="">
+      <div class="cp-hero-overlay"></div>
+      <button class="cp-close" onclick="closeCollPanel()">✕</button>
+      <div class="cp-hero-content">
+        <div class="cp-badge" id="cp-badge">Collection</div>
+        <h2 id="cp-title">Nom collection</h2>
+        <div class="cp-sub" id="cp-sub">X produits</div>
+      </div>
+    </div>
+    <div class="cp-body">
+      <div class="cp-desc-section">
+        <h3>À propos de cette collection</h3>
+        <p class="cp-desc-text" id="cp-desc"></p>
+        <div class="cp-benefits" id="cp-benefits"></div>
+      </div>
+      <div class="cp-products-section">
+        <div class="cp-products-header">
+          <h3>Produits de la collection</h3>
+          <span class="cp-products-count" id="cp-products-count">0 produit</span>
+        </div>
+        <div class="cp-products-grid" id="cp-products-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPTURE LIGHTBOX -->
+<div class="capture-lightbox" id="capture-lightbox" onclick="closeLightbox()">
+  <button class="capture-lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="capture-lightbox-img" src="" alt="Capture">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
